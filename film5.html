@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>خطتك اتطورت | لولا</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#150b1b;--iv:#f3e9dc;--am:#ffb454;--ro:#ff5c93;--te:#2a5560;--mu:#b3a6b8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--iv);font:400 1.02rem/1.9 Cairo,system-ui,sans-serif;overflow-x:hidden}
+body.lock{overflow:hidden;height:100svh}
+body::before{content:"";position:fixed;inset:0;z-index:49;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6))}
+body::after{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .7s steps(5) infinite}
+@keyframes gr{to{transform:translate(-3%,2%)}}
+.bar{position:fixed;left:0;right:0;z-index:60;background:#000;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;font:700 .78rem/1 Cairo,sans-serif;color:var(--mu)}
+.bar.t{top:0;height:calc(5.5vh + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+.bar.b{bottom:0;height:calc(5.5vh + env(safe-area-inset-bottom));padding:0}
+.rec{color:var(--ro)}.rec::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ro);margin-left:6px;animation:bl 1.2s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+#tc{direction:ltr;letter-spacing:.12em}
+#pg{display:block;height:3px;width:0;background:var(--am);position:absolute;top:0;right:0}
+#ld{position:fixed;inset:0;z-index:100;background:#0b0610;display:grid;place-items:center;text-align:center;transition:opacity .9s}
+#ld.out{opacity:0;pointer-events:none}
+#ld .cr{position:relative;width:min(70vw,320px);aspect-ratio:1;border:3px solid var(--iv);border-radius:50%;display:grid;place-items:center}
+#ld .cr::before,#ld .cr::after{content:"";position:absolute;background:var(--iv);opacity:.5}
+#ld .cr::before{left:-12%;right:-12%;top:50%;height:1px}#ld .cr::after{top:-12%;bottom:-12%;left:50%;width:1px}
+#n{font:400 9rem/1 Lalezar,Cairo,sans-serif;color:var(--am)}
+#go{font:900 1.1rem Cairo,sans-serif;color:#150b1b;background:var(--am);border:0;border-radius:99px;padding:14px 34px;cursor:pointer}
+#ld.cd #go{display:none}#ld:not(.cd) #n{display:none}
+#ld p{margin-top:22px;color:var(--mu);font-size:.9rem}
+.sc{min-height:100svh;padding:14vh 7vw;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.sc:nth-of-type(even){background:linear-gradient(180deg,var(--bg),#10222a 50%,var(--bg))}
+.ch{font:700 .95rem Cairo,sans-serif;color:var(--am);margin-bottom:6px;display:flex;align-items:center;gap:12px}
+.ch::after{content:"";height:1px;width:60px;background:var(--am);opacity:.6}
+h1,h2{font-family:Lalezar,Cairo,sans-serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(4rem,22vw,9rem)}
+h2{font-size:clamp(2.6rem,12vw,5rem);margin-bottom:14px}
+p{max-width:34em;color:#e3d8e6}
+.fp{opacity:0;filter:blur(14px);transform:scale(1.04);transition:opacity 1.3s,filter 1.3s,transform 1.3s}
+.fp.in{opacity:1;filter:none;transform:none}
+.rv{opacity:0;transition:opacity 1s}.rv.in{opacity:1}
+.hero{text-align:center;align-items:center}
+.hero p{margin-top:16px;color:var(--mu)}
+.beam{position:absolute;top:0;left:50%;width:150%;height:85%;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0,transparent 158deg,rgba(255,180,84,.3) 174deg,rgba(255,180,84,.3) 186deg,transparent 202deg);animation:fl 3.5s infinite;pointer-events:none}
+@keyframes fl{0%,100%{opacity:.7}20%{opacity:1}22%{opacity:.5}60%{opacity:.9}}
+.cue{margin-top:40px;width:2px;height:60px;background:linear-gradient(var(--am),transparent);animation:cu 2s infinite}
+@keyframes cu{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.stats div{border-top:2px solid var(--am);padding-top:8px}
+.stats b{display:block;font:400 clamp(1.9rem,9vw,3rem)/1.2 Lalezar,Cairo,sans-serif;color:var(--am)}
+.stats small{color:var(--mu);font-size:.82rem;line-height:1.5;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.grid div{border-right:3px solid var(--ro);padding:2px 12px 2px 0}
+.grid b{display:block;font:400 1.5rem Lalezar,Cairo,sans-serif}
+.grid span{display:block;color:var(--mu);font-size:.86rem;line-height:1.7}
+.dm{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.ph{width:min(100%,330px);background:#1c1024;border:1px solid #3d2a4a;border-radius:26px;padding:18px;box-shadow:0 0 70px rgba(255,92,147,.18)}
+.ph>b{font:400 1.4rem Lalezar,Cairo,sans-serif}
+.ss{display:flex;gap:6px;margin:12px 0}
+.ss i{flex:1;font-style:normal;font-size:.7rem;font-weight:900;text-align:center;padding:8px 0;border-radius:10px;border:2px solid #4a3558;color:var(--mu);transition:.3s}
+.ss i.nx{background:var(--am);color:#150b1b;border-color:var(--am)}
+.ss i.ok{background:#59c98a;color:#0c2417;border-color:#59c98a}
+.ring{position:relative;width:130px;height:130px;margin:6px auto}
+.ring svg{width:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:#3d2a4a;stroke-width:8}
+.ring .pr{stroke:var(--ro);stroke-linecap:round;stroke-dasharray:327;transition:stroke-dashoffset .1s linear}
+.ring em{position:absolute;inset:0;display:grid;place-items:center;font:400 2.3rem Lalezar,Cairo,sans-serif;font-style:normal;direction:ltr}
+.ph p{text-align:center;font-size:.85rem;color:var(--mu)}
+.bt{display:flex;gap:8px;margin-top:10px}.bt u{flex:1;text-decoration:none;text-align:center;font-size:.8rem;font-weight:900;padding:7px;border-radius:12px;background:#2e1c3a}
+ul{list-style:none;display:grid;gap:8px}
+li{padding-right:16px;position:relative}li::before{content:"";position:absolute;right:0;top:.85em;width:7px;height:7px;background:var(--ro);border-radius:50%}
+.two{display:grid;gap:18px;margin-top:16px}
+.two div{padding:16px;border:1px solid #3a4d55;border-radius:6px;background:rgba(42,85,96,.18)}
+.two b{font:400 1.7rem Lalezar,Cairo,sans-serif;color:var(--am);display:block}
+.two span{color:var(--mu);font-size:.88rem;display:block}
+.ms{display:grid;gap:12px;margin-top:16px}
+.ms div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #3a2a46;padding-bottom:6px}
+.ms b{font:400 1.4rem Lalezar,Cairo,sans-serif}
+.ms span{color:var(--mu);font-size:.82rem;text-align:left}
+.ms i{display:block;height:3px;background:var(--ro);width:0;margin-top:4px;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.in .ms i,.ms.in i{width:100%}
+.stk{display:flex;gap:10px;margin:14px 0 20px}
+.stk div{flex:1;text-align:center;border:1px solid #4a3558;border-radius:10px;padding:10px 4px;font-size:.78rem;color:var(--mu);line-height:1.5}
+.stk b{display:block;font:400 2.4rem/1.1 Lalezar,Cairo,sans-serif;color:var(--am)}
+.bg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bg span{aspect-ratio:1;display:grid;place-items:center;font-size:1.9rem;border-radius:50%;background:#241430;border:2px solid #4a3558;opacity:0}
+.bg.in span{animation:pp .6s both;animation-delay:calc(var(--i)*.15s)}
+@keyframes pp{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.15)}100%{opacity:1;transform:none;border-color:var(--am)}}
+.end{text-align:center;align-items:center}
+.roll{height:42vh;overflow:hidden;width:100%;max-width:420px;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.roll div{animation:rl 22s linear infinite}
+.roll small{display:block;color:var(--mu);font-size:.78rem;margin-top:18px}
+.roll b{font:400 1.7rem Lalezar,Cairo,sans-serif}
+@keyframes rl{from{transform:translateY(42vh)}to{transform:translateY(-100%)}}
+.cta{display:inline-block;margin-top:24px;font:900 1.1rem Cairo,sans-serif;color:#150b1b;background:var(--am);padding:14px 36px;border-radius:99px;text-decoration:none}
+.cta:focus-visible,#go:focus-visible{outline:3px solid var(--iv);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}.fp,.rv,.bg span{opacity:1;filter:none;transform:none}.ms i{width:100%}}
+</style>
+</head>
+<body class="lock">
+<div id="ld"><div><div class="cr"><span id="n">3</span><button id="go">شغّلي الفيلم</button></div><p>فيلم قصير عن خطتك الجديدة</p></div></div>
+<div class="bar t"><span class="rec">REC</span><span id="tc">00:00:00</span></div>
+<div class="bar b"><i id="pg"></i></div>
+
+<section class="sc hero"><div class="beam"></div>
+<h1 class="fp">خطتك اتطورت</h1>
+<p class="fp">كل اللي اتضاف من أول مرة فتحتي فيها الخطة لحد النهارده، في فيلم قصير.</p>
+<div class="cue"></div></section>
+
+<section class="sc"><div class="ch rv">الفصل الأول</div>
+<h2 class="fp">أصعب شوية</h2>
+<p class="rv">التمارين بقت أصعب بنفس الشرح ونفس النظام. مفيش تضخيم، الهدف شد وتحديد للجسم.</p>
+<div class="stats rv"><div><b>15 لـ 20</b><small>عدّة في التمرين</small></div><div><b>3 ثواني</b><small>نزول بطيء ومتحكم فيه</small></div><div><b>3 لـ 4</b><small>مجموعات لكل تمرين</small></div></div>
+<p class="rv">في البيت: زجاجات مياه 1.5 لتر، سكوات بوقفة، ضغط مائل ورفع الحوض برجل واحدة. في الجيم: وزن متوسط وثبات في آخر الحركة، والتريد ميل بسرعة وميل أعلى.</p></section>
+
+<section class="sc"><div class="ch rv">الفصل التاني</div>
+<h2 class="fp">الجسم كله</h2>
+<p class="rv">زودنا تمارين للضهر والأرداف والجوانب والوسط، في البيت والجيم. ومفيش ولا تمرين هيضايقك.</p>
+<div class="grid rv">
+<div><b>الضهر</b><span>سحب علوي، سحب بدراع واحدة، تمديد الضهر، جود مورنينج</span></div>
+<div><b>الأرداف</b><span>ركلة الحمار(هيا اسمها كدا والله)، فتح الركبة، ضرب الرجل للخلف على الكابل</span></div>
+<div><b>الجوانب والوسط</b><span>بلانك جانبي، لف روسي، ميل جانبي، قطع الخشب</span></div>
+<div><b>البطن</b><span>ديد باج، بلانك، لمس الصوابع، Bird Dog Crunch</span></div></div></section>
+
+<section class="sc"><div class="ch rv">الفصل التالت</div>
+<h2 class="fp">تمرين بيتكلم معاكي</h2>
+<div class="dm rv" id="dm">
+<div class="ph"><b>سكوات بوقفة</b><div class="ss"><i>المجموعة 1</i><i>المجموعة 2</i><i>المجموعة 3</i><i>المجموعة 4</i></div>
+<div class="ring"><svg viewBox="0 0 120 120"><circle r="52" cx="60" cy="60"/><circle class="pr" r="52" cx="60" cy="60"/></svg><em id="tm">0:45</em></div>
+<p id="tl"></p><div class="bt"><u>+15 ثانية</u><u>تخطي</u></div></div>
+<ul><li>دوسي على كل مجموعة تخلصيها، والاستراحة تبدأ لوحدها.</li><li>استراحة مظبوطة لكل تمرين، وبين التمارين كمان.</li><li>البلانك له عدّاد ثبات، والتمرين الجاي بيتفتح لوحده.</li><li>رنة واهتزاز لما الوقت يخلص.</li><li>وفي الآخر بيكتبلك الوقت اللي خدتيه في التمرين كله.</li></ul></div></section>
+
+<section class="sc"><div class="ch rv">الفصل الرابع</div>
+<h2 class="fp">إحماء وإطالة</h2>
+<p class="rv">كارت قبل التمرين وكارت بعده، بنفس العدّاد وحركة ورا حركة.</p>
+<div class="two rv"><div><b>الإحماء</b><span>6 حركات واقفة: مشي برفع الركبة، دوران الكتف والحوض، سكوات خفيف وضرب الرجل للخلف.</span></div>
+<div><b>الإطالة</b><span>5 حركات: الفخذ، الصدر، الجنب، الأرداف والضهر، وكل ناحية لها وقتها وتبديل بينهم.</span></div></div></section>
+
+<section class="sc"><div class="ch rv">الفصل الخامس</div>
+<h2 class="fp">قياساتك</h2>
+<p class="rv">الميزان لوحده بيخدع في الشد والتحديد. فضفنا ليكي كارت قياسات كل أسبوعين وبيوريكي الفرق بنفسه.</p>
+<div class="ms rv" id="ms">
+<div><div><b>الوسط</b><i></i></div><span>أضيق مكان فوق السرة</span></div>
+<div><div><b>تحت السرة</b><i></i></div><span>على مستوى السرة</span></div>
+<div><div><b>الورك</b><i></i></div><span>أعرض مكان حوالين الحوض</span></div>
+<div><div><b>الفخذ</b><i></i></div><span>أعلى الفخذ تحت الورك</span></div>
+<div><div><b>الدراع</b><i></i></div><span>نص العضد وهو مرتخي</span></div></div></section>
+
+<section class="sc"><div class="ch rv">الفصل السادس</div>
+<h2 class="fp">سلاسل وشارات</h2>
+<p class="rv">كل ما تلتزمي السلسلة بتكبر، والشارات بتتفتح لوحدها.</p>
+<div class="stk rv"><div><b>1</b>أسابيع تمرين ورا بعض</div><div><b>2</b>أيام مياه ورا بعض</div><div><b>3</b>أيام خطوات ورا بعض</div></div>
+<div class="bg rv"><span style="--i:0">🌱</span><span style="--i:1">🔥</span><span style="--i:2">💪</span><span style="--i:3">🏅</span><span style="--i:4">📏</span><span style="--i:5">💧</span><span style="--i:6">👟</span><span style="--i:7">🌟</span></div>
+<p class="rv" style="margin-top:14px">14 شارة كلها، من أول تمرين لحد ما تنزلي 5 كيلو.</p></section>
+
+<section class="sc end"><h2 class="fp">كملي</h2>
+<div class="roll rv"><div>
+<small>تمارين</small><b>أصعب وبنفس الشرح</b>
+<small>جسم</small><b>ضهر وأرداف وجوانب ووسط</b>
+<small>بطن</small><b>أقوى وبثبات</b>
+<small>تفاعل</small><b>مجموعات وعدّادات استراحة</b>
+<small>تجهيز</small><b>إحماء وإطالة</b>
+<small>متابعة</small><b>قياسات وسلاسل وشارات</b>
+<small>إخراج</small><b>Revè</b></div></div>
+<a class="cta rv" href="lolaa.html">افتحي خطتك</a></section>
+
+<script>
+var $=function(x){return document.querySelector(x)};
+$("#go").onclick=function(){var l=$("#ld"),n=3,e=$("#n");l.classList.add("cd");e.textContent=n;
+ var t=setInterval(function(){n--;if(n<1){clearInterval(t);l.classList.add("out");document.body.classList.remove("lock");setTimeout(function(){l.remove()},900);return}e.textContent=n},900)};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.2});
+document.querySelectorAll(".fp,.rv").forEach(function(x){io.observe(x)});
+var z=function(a){return(a<10?"0":"")+a};
+function sc(){var h=document.documentElement,p=scrollY/Math.max(1,h.scrollHeight-innerHeight),s=Math.round(p*150);
+ $("#tc").textContent="00:"+z(Math.floor(s/60))+":"+z(s%60);$("#pg").style.width=p*100+"%"}
+addEventListener("scroll",sc,{passive:true});sc();
+var dm=$("#dm"),ch=document.querySelectorAll(".ss i"),tm=$("#tm"),tl=$("#tl"),pr=$(".pr"),k=1,t=45,pz=0;
+function paint(){ch.forEach(function(c,i){c.className=i<k?"ok":i===k?"nx":""});tm.textContent="0:"+z(Math.max(t,0));
+ pr.style.strokeDashoffset=327*(1-Math.max(t,0)/45);tl.textContent=k<4?"استراحة قبل المجموعة "+(k+1)+" من 4":"خلصتي التمرين. الجاي: ضغط مائل"}
+paint();
+setInterval(function(){if(!dm.classList.contains("in"))return;
+ if(k>=4&&t<=0){if(++pz>20){k=1;t=45;pz=0}paint();return}
+ if(t<=0){k++;t=k>=4?0:45}else t-=3;paint()},100);
+</script>
+</body>
+</html>
